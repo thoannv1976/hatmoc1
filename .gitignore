@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*-debug.log
+service-account*.json
+*serviceAccount*.json
+*.pem
+*.key
+evidence/
+.deploy-private/

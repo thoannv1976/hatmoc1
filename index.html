@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Hạt Mộc Order – Cà phê & đặc sản Tây Nguyên (bản demo học tập)</title>
+    <!-- Cấu hình chạy (runtime) do container Cloud Run sinh ra từ biến môi trường -->
+    <script src="/env-config.js"></script>
+  </head>
+  <body>
+    <div class="demo-banner">Bản demo học tập · Doanh nghiệp giả định · Thanh toán COD mô phỏng, không thu tiền thật</div>
+    <header class="topbar">
+      <a href="#/" class="brand"><img src="/img/logo.svg" alt="" width="32" height="32" /><span>Hạt Mộc</span></a>
+      <nav id="nav"></nav>
+    </header>
+    <main id="app"><p class="muted">Đang tải…</p></main>
+    <div id="cartbar"></div>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <footer class="footer">
+      <p><strong>Hạt Mộc</strong> – cà phê rang xay & đặc sản Tây Nguyên (doanh nghiệp giả định cho bài mẫu ECOM OCT 2026).</p>
+      <p>Liên hệ demo: 0900 000 000 · hello@hatmoc.demo · 12 Đường Mẫu, Quận Demo, TP.HCM</p>
+    </footer>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

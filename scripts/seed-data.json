@@ -1,0 +1,28 @@
+{
+  "_note": "DỮ LIỆU DEMO – doanh nghiệp giả định Hạt Mộc, phục vụ bài mẫu ECOM OCT 2026. Giá bán là giá giả định.",
+  "categories": [
+    { "id": "ca-phe", "name": "Cà phê rang xay", "order": 1 },
+    { "id": "dac-san", "name": "Đặc sản Tây Nguyên", "order": 2 },
+    { "id": "qua-tang", "name": "Quà tặng & dụng cụ", "order": 3 }
+  ],
+  "products": [
+    { "id": "rob-bmt-500", "name": "Robusta Buôn Ma Thuột", "categoryId": "ca-phe", "price": 145000, "unit": "Túi 500g", "description": "Robusta rang mộc vừa, vị đậm, hậu đắng sô-cô-la. Hợp pha phin và cà phê sữa.", "image": "/img/rob-bmt-500.svg", "active": true, "featured": true },
+    { "id": "ara-caudat-250", "name": "Arabica Cầu Đất", "categoryId": "ca-phe", "price": 165000, "unit": "Túi 250g", "description": "Arabica Cầu Đất rang sáng, chua thanh, hương trái cây. Hợp pha pour-over, cold brew.", "image": "/img/ara-caudat-250.svg", "active": true, "featured": true },
+    { "id": "culi-500", "name": "Culi Robusta", "categoryId": "ca-phe", "price": 155000, "unit": "Túi 500g", "description": "Hạt culi tròn đều, rang đậm, nhiều caffeine. Dành cho người thích vị mạnh.", "image": "/img/culi-500.svg", "active": true, "featured": false },
+    { "id": "blend-phin-500", "name": "Blend Hạt Mộc Phin", "categoryId": "ca-phe", "price": 135000, "unit": "Túi 500g", "description": "Phối 70% Robusta – 30% Arabica, cân bằng giữa đậm và thơm. Bán chạy nhất tại cửa hàng.", "image": "/img/blend-phin-500.svg", "active": true, "featured": true },
+    { "id": "phin-giay-10", "name": "Cà phê phin giấy", "categoryId": "ca-phe", "price": 89000, "unit": "Hộp 10 gói", "description": "Phin giấy tiện lợi cho văn phòng, mỗi gói 12g, chỉ cần nước sôi.", "image": "/img/phin-giay-10.svg", "active": true, "featured": false },
+    { "id": "macca-500", "name": "Mắc ca sấy nứt vỏ", "categoryId": "dac-san", "price": 195000, "unit": "Túi 500g", "description": "Mắc ca Đắk Lắk sấy giòn, kèm dụng cụ tách vỏ.", "image": "/img/macca-500.svg", "active": true, "featured": true },
+    { "id": "dieu-500", "name": "Hạt điều rang muối", "categoryId": "dac-san", "price": 185000, "unit": "Hũ 500g", "description": "Điều Bình Phước loại W320 rang muối, còn vỏ lụa.", "image": "/img/dieu-500.svg", "active": true, "featured": false },
+    { "id": "tieu-chuse-200", "name": "Tiêu đen Chư Sê", "categoryId": "dac-san", "price": 65000, "unit": "Hũ 200g", "description": "Tiêu đen Gia Lai hạt chắc, cay thơm, đóng hũ thủy tinh.", "image": "/img/tieu-chuse-200.svg", "active": true, "featured": false },
+    { "id": "cacao-250", "name": "Bột ca cao nguyên chất", "categoryId": "dac-san", "price": 120000, "unit": "Túi 250g", "description": "Ca cao Đắk Lắk 100%, không đường, dùng pha uống hoặc làm bánh.", "image": "/img/cacao-250.svg", "active": true, "featured": false },
+    { "id": "phin-nhom", "name": "Phin nhôm Hạt Mộc", "categoryId": "qua-tang", "price": 35000, "unit": "Cái", "description": "Phin nhôm cỡ vừa (25g cà phê), khắc logo Hạt Mộc.", "image": "/img/phin-nhom.svg", "active": true, "featured": false },
+    { "id": "set-phin-ara", "name": "Set phin + Arabica 250g", "categoryId": "qua-tang", "price": 189000, "unit": "Set", "description": "Một phin nhôm và một túi Arabica Cầu Đất 250g trong hộp giấy kraft.", "image": "/img/set-phin-ara.svg", "active": true, "featured": false },
+    { "id": "hop-qua-mocan", "name": "Hộp quà Mộc An", "categoryId": "qua-tang", "price": 450000, "unit": "Hộp", "description": "Hộp quà gồm Robusta 500g, mắc ca 500g và tiêu đen 200g. Có thiệp viết tay.", "image": "/img/hop-qua-mocan.svg", "active": true, "featured": true },
+    { "id": "tra-baoloc-100", "name": "Trà xanh Bảo Lộc (tạm ngừng)", "categoryId": "dac-san", "price": 70000, "unit": "Túi 100g", "description": "Sản phẩm tạm ngừng kinh doanh – dùng để minh họa chức năng ẩn sản phẩm.", "image": "/img/tra-baoloc-100.svg", "active": false, "featured": false }
+  ],
+  "users": [
+    { "key": "admin", "email": "admin@hatmoc.demo", "displayName": "Quản trị Hạt Mộc", "role": "admin" },
+    { "key": "khachA", "email": "an.nguyen@khach.demo", "displayName": "Nguyễn Thu An (khách demo A)", "role": "customer" },
+    { "key": "khachB", "email": "binh.tran@khach.demo", "displayName": "Trần Văn Bình (khách demo B)", "role": "customer" }
+  ]
+}

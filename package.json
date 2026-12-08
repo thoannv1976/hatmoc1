@@ -1,0 +1,29 @@
+{
+  "name": "hatmoc-order",
+  "version": "1.1.0",
+  "description": "Hạt Mộc Order – web app đặt hàng (bài mẫu ECOM OCT 2026, doanh nghiệp giả định)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173",
+    "emulators": "npx -y firebase-tools@latest emulators:start --only auth,firestore --project demo-hatmoc",
+    "seed:emulator": "node scripts/seed.mjs --project demo-hatmoc --emulator",
+    "seed": "node scripts/seed.mjs",
+    "test:rules": "npx -y firebase-tools@latest emulators:exec --only firestore --project demo-hatmoc \"node --test tests/rules.test.mjs\"",
+    "test:e2e": "node tests/e2e.mjs",
+    "deploy:rules": "npx -y firebase-tools@latest deploy --only firestore:rules,firestore:indexes",
+    "images": "node scripts/make-images.mjs"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "firebase": "^13.4.0"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "firebase-admin": "^14.5.1",
+    "playwright-core": "^1.65.2",
+    "vite": "^8.4.1"
+  },
+  "private": true,
+  "type": "module"
+}

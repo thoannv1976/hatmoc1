@@ -1,0 +1,75 @@
+rules_version = '2';
+// Hạt Mộc Order – quy tắc phân quyền Cloud Firestore
+// Nguyên tắc: quyền được kiểm tra ở máy chủ Firestore, không chỉ ẩn nút trên giao diện.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+    function onlyChanges(keys) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys);
+    }
+
+    // Danh mục: ai cũng đọc được; chỉ quản trị viên ghi.
+    match /categories/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Sản phẩm: khách chỉ đọc sản phẩm đang bán (active == true); quản trị viên đọc và ghi tất cả.
+    match /products/{id} {
+      allow read: if resource.data.active == true || isAdmin();
+      allow create, update: if isAdmin()
+        && request.resource.data.name is string && request.resource.data.name.size() > 0
+        && request.resource.data.price is int && request.resource.data.price > 0
+        && request.resource.data.active is bool;
+      allow delete: if false; // không xóa cứng, dùng "ẩn" (active = false) để giữ lịch sử đơn
+    }
+
+    // Hồ sơ người dùng: tự tạo với vai trò customer; không tự nâng quyền.
+    match /users/{uid} {
+      allow read: if (signedIn() && request.auth.uid == uid) || isAdmin();
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.role == 'customer';
+      allow update: if (signedIn() && request.auth.uid == uid && onlyChanges(['displayName', 'phone']))
+        || isAdmin();
+      allow delete: if false;
+    }
+
+    // Đơn hàng
+    match /orders/{orderId} {
+      function validNewOrder() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['code', 'userId', 'customerName', 'phone', 'address', 'note', 'items',
+                                 'subtotal', 'shippingFee', 'total', 'paymentMethod', 'status',
+                                 'statusHistory', 'createdAt', 'updatedAt'])
+          && d.userId == request.auth.uid
+          && d.code == orderId
+          && d.status == 'pending'
+          && d.paymentMethod == 'COD'
+          && d.items is list && d.items.size() > 0 && d.items.size() <= 20
+          && d.subtotal is int && d.shippingFee is int && d.total is int
+          && d.total == d.subtotal + d.shippingFee && d.total > 0
+          && d.customerName is string && d.customerName.size() >= 2
+          && d.phone is string && d.phone.matches('^0[0-9]{9}$')
+          && d.address is string && d.address.size() >= 10
+          && d.createdAt == request.time;
+      }
+
+      // Khách chỉ đọc đơn của chính mình; quản trị viên đọc tất cả.
+      allow read: if signedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if signedIn() && validNewOrder();
+      // Quản trị viên cập nhật trạng thái; khách chỉ được tự hủy đơn đang "pending".
+      allow update: if isAdmin() && onlyChanges(['status', 'statusHistory', 'updatedAt'])
+        || (signedIn() && resource.data.userId == request.auth.uid
+            && resource.data.status == 'pending'
+            && request.resource.data.status == 'cancelled'
+            && onlyChanges(['status', 'statusHistory', 'updatedAt']));
+      allow delete: if false;
+    }
+  }
+}
