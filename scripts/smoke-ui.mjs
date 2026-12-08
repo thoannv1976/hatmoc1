@@ -96,6 +96,7 @@ try {
   });
   await check('logout protects personal orders', async () => {
     await page.locator('#logout').click();
+    await page.waitForFunction(() => !document.getElementById('logout') && location.hash === '#/');
     await open(page, '#/orders');
     await page.locator('#loginForm').waitFor();
   });
