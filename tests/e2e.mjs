@@ -250,3 +250,4 @@ await open(MA, '#/admin'); await shot(MA, 'mobile_admin');
 fs.writeFileSync(`${OUT}/e2e-results.json`, JSON.stringify({ runAt: new Date().toISOString(), base: BASE, results }, null, 2));
 console.log(`\n${results.filter((r) => r.status === 'Đạt').length}/${results.length} ca đạt`);
 await browser.close();
+if (results.some((result) => result.status !== 'Đạt')) process.exitCode = 1;

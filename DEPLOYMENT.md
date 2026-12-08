@@ -26,9 +26,10 @@ The production build passed. The deployed site was verified with 13 live Firebas
 checks and 13 live browser checks. Both order indexes reached READY. Synthetic
 orders created by these checks were removed. See DEPLOYMENT-RESULTS.md.
 
-The original emulator suites did not complete during this deployment because the
-Firestore Emulator transfer was too slow. Historical test results are not counted
-as fresh deployment checks.
+The original emulator suites were completed on 2026-12-08 in an isolated temporary
+copy: 12/12 Rules checks and 14/14 E2E checks passed, including two UI authorization
+checks and the mobile flows. These are separate from the 26 live checks above.
+The E2E runner returns a nonzero exit code when a recorded check fails.
 
 ## Updating and rollback
 
