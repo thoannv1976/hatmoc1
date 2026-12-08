@@ -14,7 +14,8 @@ Deployment and verification completed on 2026-12-08.
 | Live browser smoke suite | 13/13 passed |
 | Original Firestore Emulator Rules suite | 12/12 passed |
 | Original Auth/Firestore Emulator E2E suite | 14/14 passed |
-| Test data cleanup | Synthetic orders removed |
+| Live registration integration check | Passed; profile persisted and subsequent login succeeded |
+| Test data cleanup | Synthetic orders and the temporary signup account/profile removed |
 
 Firebase checks covered authentication, public catalogue access, order ownership,
 protection against role escalation and price edits, invalid order rejection and
