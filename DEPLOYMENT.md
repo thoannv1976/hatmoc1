@@ -27,6 +27,8 @@ An alerts-only budget does not cap spending.
 Enable Cloud Run, Cloud Build, Artifact Registry, Firestore, Identity Toolkit,
 and Firebase APIs as needed. Use a dedicated Cloud Run runtime service account
 with no database/admin roles: the container serves static assets only.
+Create `hatmoc-web@hatmoc1.iam.gserviceaccount.com` for this runtime and
+`hatmoc-build@hatmoc1.iam.gserviceaccount.com` with `roles/run.builder` for builds.
 
 ## Deploy
 
@@ -57,5 +59,8 @@ Rolling back the web container does not restore Firestore data.
 
 Firebase was added to `hatmoc1` on 2026-12-08. Local dependency installation could
 not complete because the managed terminal could not resolve registry.npmjs.org.
-Local Docker engine was not running. Build, Rules tests and cloud smoke checks
-must be completed and recorded before declaring deployment successful.
+Local Docker engine was not running. Dependencies were installed and the Vite
+production build passed in Google Cloud Shell. Firebase Email/Password was enabled,
+the Web app registered, and Firestore Standard created in `asia-southeast1`.
+Rules tests and cloud smoke checks must be completed and recorded before declaring
+deployment successful.
